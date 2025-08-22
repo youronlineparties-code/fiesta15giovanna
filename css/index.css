@@ -1,0 +1,108 @@
+body {
+  font-family: 'Playfair Display', serif; /* tipografía elegante */
+  background: linear-gradient(135deg, #f8c8dc, #fce4ec); /* degradé rosa suave */
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.mis15 {
+  color: white;
+  font-weight: 900;
+  font-size: 4rem; /* tamaño base móvil */
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  user-select: none;
+  /* contorno negro + glow rosado */
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0 0 8px #ff66cc,
+     0 0 16px #ff66cc,
+     0 0 24px #ff99dd;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* animación glow */
+@keyframes glow {
+  from { text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0 0 8px #ff66cc,
+     0 0 16px #ff66cc,
+     0 0 24px #ff99dd; }
+  to { text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0 0 12px #ff66cc,
+     0 0 24px #ff66cc,
+     0 0 36px #ff99dd; }
+}
+
+.container {
+  width: 90vw;
+  max-width: 400px;
+  background: #fff0f5; /* rosado clarito */
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(220, 100, 140, 0.3);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #d81b60;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* Botón normal: siempre rosado fuerte */
+button {
+  background-color: #ec407a;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover: mismo color, solo efecto de escala */
+button:hover {
+  background-color: #ec407a;
+  transform: scale(1.03);
+}
+
+/* Botón enviado: cambiar a rosado claro usando clase 'enviado' */
+button.enviado {
+  background-color: #f48fb1;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Media queries */
+@media (min-width: 600px) {
+  .mis15 { font-size: 5rem; }
+  .container { max-width: 450px; }
+}
+@media (min-width: 900px) {
+  body { padding: 40px; }
+  .mis15 { font-size: 6rem; }
+  .container { max-width: 500px; padding: 35px; }
+}
